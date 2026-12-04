@@ -152,9 +152,6 @@ if (word.Length == size)
 
         return ways;
 
-        // Solve using recursion
-        decimal ways = CountWaysToClimb(s - 1) + CountWaysToClimb(s - 2) + CountWaysToClimb(s - 3);
-        return ways;
     }
 
     /// <summary>
@@ -171,7 +168,9 @@ if (word.Length == size)
     /// some of the string functions like IndexOf and [..X] / [X..] to be useful in solving this problem.
     /// </summary>
     public static void WildcardBinary(string pattern, List<string> results)
-    {if (index == -1)
+    {
+        int index = pattern.IndexOf('*');
+        if (index == -1)
         {
             results.Add(pattern);
             return;

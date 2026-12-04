@@ -16,22 +16,15 @@ public class Maze
 
     /// <summary>
     /// #############
-    /// # Problem 5 # public bool IsInside(int x, int y)
+    /// # Problem 5 #
+    public bool IsInside(int x, int y)
     {
-        return x >= 0 &&
-               y >= 0 &&
-               x < walls.GetLength(0) &&
-               y < walls.GetLength(1);
+        return x >= 0 && y >= 0 && x < Width && y < Height;
     }
 
     public bool IsWall(int x, int y)
     {
-        return walls[x, y];
-    }
-
-    public bool IsEnd(int x, int y)
-    {
-        return x == EndX && y == EndY;
+        return Data[y * Width + x] == 0;
     }
     /// 
     /// 
