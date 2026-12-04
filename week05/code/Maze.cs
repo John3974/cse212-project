@@ -16,7 +16,25 @@ public class Maze
 
     /// <summary>
     /// #############
-    /// # Problem 5 #
+    /// # Problem 5 # public bool IsInside(int x, int y)
+    {
+        return x >= 0 &&
+               y >= 0 &&
+               x < walls.GetLength(0) &&
+               y < walls.GetLength(1);
+    }
+
+    public bool IsWall(int x, int y)
+    {
+        return walls[x, y];
+    }
+
+    public bool IsEnd(int x, int y)
+    {
+        return x == EndX && y == EndY;
+    }
+    /// 
+    /// 
     /// #############
     /// A maze is defined as a list of lists.  The outer list
     /// contains a representation of each row in the maze.  You can
